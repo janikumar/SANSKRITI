@@ -1,0 +1,42 @@
+/* Image slider transitions - specific functionality that can't be replaced with Tailwind */
+.image-slider-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.image-slider-container img {
+  transition: transform 600ms cubic-bezier(0.4, 0, 0.2, 1), 
+              opacity 600ms cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform, opacity;
+}
+
+/* Custom fade animations for image slider */
+@keyframes fadeInFromLeft {
+  from { 
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInFromRight {
+  from { 
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.fade-in-left {
+  animation: fadeInFromLeft 600ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.fade-in-right {
+  animation: fadeInFromRight 600ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
